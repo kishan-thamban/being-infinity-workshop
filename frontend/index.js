@@ -24,5 +24,17 @@ function toggleUser(){
 }
 
 function randomUser(){
-    
+    const url="https://randomuser.me/api/";
+    fetch(url)
+    .then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        const userGender=document.getElementById("user_gender");
+        userGender.innerHTML=data.results[0].gender;
+        const userName=document.getElementById("user_name");
+        userName.innerHTML=data.results[0].name.first+" "+data.results[0].name.last;
+        const userImg=document.getElementById("user_img");
+        userImg.src=data.results[0].picture.large;
+    })
 }
