@@ -31,7 +31,7 @@ function randomUser(){
     })
     .then(function(data){
         const userGender=document.getElementById("user_gender");
-        userGender.innerHTML=data.results[0].gender;
+        userGender.innerHTML=data.results[0].gender.charAt(0).toUpperCase() + data.results[0].gender.slice(1);
         const userName=document.getElementById("user_name");
         userName.innerHTML=data.results[0].name.first+" "+data.results[0].name.last;
         const userImg=document.getElementById("user_img");
