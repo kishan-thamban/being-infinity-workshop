@@ -37,6 +37,16 @@ function findIndex(id){
     return -1;
 }
 
+app.get("/api/users/randomuser",function(req,res){
+    if(!users || users.length==0){
+        res.status(404).json({
+            "Message":"No users found"
+        })
+    }
+    const index=Math.floor(Math.random()*users.length);
+    res.status(200).json(users[index]);
+})
+
 app.get("/api/users/:id",function(req,res){
     const id=req.params.id;
     const index=findIndex(id);
@@ -119,8 +129,6 @@ app.delete("/api/users/:id",function(req,res){
         "Message":"User deleted successfully"
     })
 });
-
-app.get("/api/use")
 
 app.listen(port, function(){
     console.log(`Server is running on port: http://localhost:${port}`);
