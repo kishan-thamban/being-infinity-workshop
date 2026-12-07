@@ -28,6 +28,27 @@ app.get("/api/users",function(req,res){
     res.status(200).json(users);
 });
 
+function findIndex(id){
+    for(var i=0;i<users.length;i++){
+        if(users[i].id==id){
+            return i;
+        }
+    }
+    return -1;
+}
+
+app.get("/api/users/:id",function(req,res){
+    const id=req.params.id;
+    const index=findIndex(id);
+    if(index==-1){
+        res.status(404).json({
+            "Message":"User not found"
+        });
+        return;
+    }
+    res.status(200).json(users[index]);
+});
+
 app.post("/api/users",function(req,res){
     if(!req.body.name){
         res.status(400).json({
