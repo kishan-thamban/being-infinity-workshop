@@ -82,6 +82,30 @@ app.post("/api/users",function(req,res){
 
 });
 
+app.patch("/api/users/:id",function(req,res){
+    const id=req.params.id;
+    const index=findIndex(id);
+    if(index==-1){
+        res.status(404).json({
+            "Message":"User not found"
+        });
+        return;
+    }
+    if(req.body.name){
+        users[index].name=req.body.name;
+    }
+    if(req.body.image){
+        users[index].image=req.body.image;
+    }
+    if(req.body.gender){
+        users[index].gender=req.body.gender;
+    }
+    res.status(200).json({
+        "Message":"User updated successfully",
+        "User":users[index]
+    });
+});
+
 app.listen(port, function(){
     console.log(`Server is running on port: http://localhost:${port}`);
 });
