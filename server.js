@@ -29,6 +29,24 @@ app.get("/api/users",function(req,res){
 });
 
 app.post("/api/users",function(req,res){
+    if(!req.body.name){
+        res.status(400).json({
+            "Message":"Name is required"
+        });
+        return;
+    }
+    if(!req.body.image){
+        res.status(400).json({
+            "Message":"Image is required"
+        });
+        return;
+    }
+    if(!req.body.gender){
+        res.status(400).json({
+            "Message":"Gender is required"
+        });
+        return;
+    }
     const newUser={
         "id": users.length+1,
         "name": req.body.name,
