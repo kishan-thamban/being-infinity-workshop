@@ -28,7 +28,20 @@ app.get("/api/users",function(req,res){
     res.status(200).json(users);
 });
 
+app.post("/api/users",function(req,res){
+    const newUser={
+        "id": users.length+1,
+        "name": req.body.name,
+        "image": req.body.image,
+        "gender": req.body.gender
+    };
+    users.push(newUser);
+    res.status(201).json({
+        "Message":"User added successfully",
+        "User":newUser
+    });
 
+});
 
 app.listen(port, function(){
     console.log(`Server is running on port: http://localhost:${port}`);
