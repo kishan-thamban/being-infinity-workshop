@@ -106,6 +106,22 @@ app.patch("/api/users/:id",function(req,res){
     });
 });
 
+app.delete("/api/users/:id",function(req,res){
+    var id=Number(req.params.id);
+    var index=findIndex(id);
+    if(index==-1){
+        res.status(404).json({
+            "Message":"User not found"
+        })
+    }
+    users.splice(index,1);
+    res.status(200).json({
+        "Message":"User deleted successfully"
+    })
+});
+
+app.get("/api/use")
+
 app.listen(port, function(){
     console.log(`Server is running on port: http://localhost:${port}`);
 });
